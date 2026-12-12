@@ -76,3 +76,6 @@ tmp/
 # Editors
 .vscode/
 .idea/
+
+# Release builds: zipped exports are attached to GitHub Releases, never committed
+release/
