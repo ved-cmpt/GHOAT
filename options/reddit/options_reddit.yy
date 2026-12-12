@@ -11,5 +11,5 @@
   "option_reddit_texture_page":"2048x2048",
   "option_reddit_transparent_background":false,
   "resourceType":"GMRedditOptions",
-  "resourceVersion":"2.0"
+  "resourceVersion":"2.0",
 }

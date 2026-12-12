@@ -2,6 +2,16 @@
 
 **Developed by ved-cmpt**
 
+<p align="center">
+  <a href="https://github.com/ved-cmpt/GHOAT/releases/latest">
+    <img src="https://img.shields.io/github/v/release/ved-cmpt/GHOAT?label=Download%20for%20Windows&style=for-the-badge&color=2ea44f" alt="Download for Windows">
+  </a>
+</p>
+
+<p align="center">
+  <strong><a href="https://github.com/ved-cmpt/GHOAT/releases/latest">⬇ Download for Windows</a></strong> · Play in browser: <em>coming soon</em>
+</p>
+
 A 2D stealth-action heist platformer built in **GameMaker**. A goat from a struggling farm family robs the banks of Mr. Bearington, the greedy bear who owns the town, to keep the farm alive.
 
 Sneak in, grab the cash, slip past or flatten the wolf guards, crack the vault and get out before the clock runs out. Then head home, spend the loot on new abilities and fix up the family farm.
