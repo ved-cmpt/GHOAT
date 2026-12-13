@@ -67,6 +67,18 @@ function platform_is_browser() {
 ///       it only does anything when the window size changes.
 function browser_fit_canvas() {
     if (!platform_is_browser()) return;
+
+    // The default page puts the canvas inline, so the line it sits on adds
+    // a few pixels below it. That makes the page scroll, and browser_width
+    // includes the scrollbar, so the canvas ends up slightly too big. An
+    // absolutely positioned canvas at the top-left corner takes no space
+    // in the page, so nothing overflows.
+    static _placed = false;
+    if (!_placed) {
+        window_set_position(0, 0);
+        _placed = true;
+    }
+
     var _bw = browser_width;
     var _bh = browser_height;
     if (_bw <= 0 || _bh <= 0) return;
