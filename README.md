@@ -6,17 +6,21 @@
   <a href="https://github.com/ved-cmpt/GHOAT/releases/latest">
     <img src="https://img.shields.io/github/v/release/ved-cmpt/GHOAT?label=Download%20for%20Windows&style=for-the-badge&color=2ea44f" alt="Download for Windows">
   </a>
+  &nbsp;
+  <a href="https://ved-cmpt.github.io/GHOAT/">
+    <img src="https://img.shields.io/badge/Play%20in%20Browser-HTML5-c8343a?style=for-the-badge" alt="Play in Browser">
+  </a>
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/ved-cmpt/GHOAT/releases/latest">⬇ Download for Windows</a></strong> · Play in browser: <em>coming soon</em>
+  <strong><a href="https://github.com/ved-cmpt/GHOAT/releases/latest">⬇ Download for Windows</a></strong> · <strong><a href="https://ved-cmpt.github.io/GHOAT/">▶ Play in Browser</a></strong>
 </p>
 
 A 2D stealth-action heist platformer built in **GameMaker**. A goat from a struggling farm family robs the banks of Mr. Bearington, the greedy bear who owns the town, to keep the farm alive.
 
 Sneak in, grab the cash, slip past or flatten the wolf guards, crack the vault and get out before the clock runs out. Then head home, spend the loot on new abilities and fix up the family farm.
 
-**Version:** v1.0 · **Platform:** Windows
+**Version:** v1.0 · **Platforms:** Windows, web browser (HTML5)
 
 ---
 
@@ -94,7 +98,7 @@ Keyboard, mouse and gamepads all work. On-screen prompts switch to whichever dev
 
 - **Engine:** GameMaker 2026 (IDE 2026.1.1.34, runtime 2026.1.1.30)
 - **Language:** GML
-- **Target:** Windows PC
+- **Targets:** Windows PC and web browsers (HTML5, hosted on GitHub Pages)
 - **Tools:** Python scripts in `tools/` (Pillow, NumPy, SciPy, soundfile) that generate scene art, portraits, UI icons and synthesised audio
 - **Fonts:** Kenney Pixel, Mini Square and High Square (CC0)
 - **Audio:** Kenney CC0 sound packs, CC0 chiptunes from OpenGameArt, and effects synthesised by `tools/build_audio.py`
