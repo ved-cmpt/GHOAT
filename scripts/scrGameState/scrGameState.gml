@@ -59,23 +59,23 @@ function platform_is_browser() {
     return (os_browser != browser_not_a_browser);
 }
 
-/// @desc Browser only: sizes the game canvas to the largest 1366 x 768
-///       rectangle that fits the window, keeping the aspect ratio. The
-///       page template (datafiles/index.html) centres it on black.
-///       Resizing the canvas itself, rather than stretching it with CSS,
-///       keeps mouse positions correct. Called every frame by oInput; it
-///       only does anything when the window size changes.
+/// @desc Browser only: makes the game canvas fill the browser window. The
+///       HTML5 "Keep aspect ratio" scaling (Game Options) then draws the
+///       game as large as fits, centred, with black bars on the other two
+///       sides. Resizing the canvas itself, rather than stretching it with
+///       CSS, keeps mouse positions correct. Called every frame by oInput;
+///       it only does anything when the window size changes.
 function browser_fit_canvas() {
     if (!platform_is_browser()) return;
     var _bw = browser_width;
     var _bh = browser_height;
     if (_bw <= 0 || _bh <= 0) return;
 
-    var _scale = min(_bw / 1366, _bh / 768);
-    var _w = max(1, floor(1366 * _scale));
-    var _h = max(1, floor(768 * _scale));
-    if (_w != window_get_width() || _h != window_get_height()) {
-        window_set_size(_w, _h);
+    if (_bw != window_get_width() || _bh != window_get_height()) {
+        // The bars are the window colour. Set it here, not in Game Options,
+        // so the Windows build keeps its own.
+        window_set_colour(c_black);
+        window_set_size(_bw, _bh);
     }
 }
 
