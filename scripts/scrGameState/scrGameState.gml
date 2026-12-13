@@ -27,6 +27,11 @@ function game_state_init() {
     // Contextual tips can be switched off. A setting, so New Game keeps it.
     global.tips_enabled = true;
 
+    // In a browser the GUI layer follows the canvas, which can be any size.
+    // Every screen is laid out for 1366 x 768 (the room views), so pin it.
+    if (platform_is_browser()) display_set_gui_size(1366, 768);
+    browser_fit_canvas();
+
     // Pixel fonts and the Night Ledger palette (scrUI).
     ui_init();
 
@@ -44,6 +49,46 @@ function game_state_init() {
 
     game_state_defaults();
     load_game();
+}
+
+/// @desc True when the game runs in a web browser (the HTML5 target).
+///       Window management, fullscreen and quitting work differently
+///       there: the HTML5 runner has no window_restore(), ignores
+///       window_set_fullscreen(), and game_end() leaves a blank page.
+function platform_is_browser() {
+    return (os_browser != browser_not_a_browser);
+}
+
+/// @desc Browser only: makes the game canvas fill the browser window. The
+///       HTML5 "Keep aspect ratio" scaling (Game Options) then draws the
+///       game as large as fits, centred, with black bars on the other two
+///       sides. Resizing the canvas itself, rather than stretching it with
+///       CSS, keeps mouse positions correct. Called every frame by oInput;
+///       it only does anything when the window size changes.
+function browser_fit_canvas() {
+    if (!platform_is_browser()) return;
+
+    // The default page puts the canvas inline, so the line it sits on adds
+    // a few pixels below it. That makes the page scroll, and browser_width
+    // includes the scrollbar, so the canvas ends up slightly too big. An
+    // absolutely positioned canvas at the top-left corner takes no space
+    // in the page, so nothing overflows.
+    static _placed = false;
+    if (!_placed) {
+        window_set_position(0, 0);
+        _placed = true;
+    }
+
+    var _bw = browser_width;
+    var _bh = browser_height;
+    if (_bw <= 0 || _bh <= 0) return;
+
+    if (_bw != window_get_width() || _bh != window_get_height()) {
+        // The bars are the window colour. Set it here, not in Game Options,
+        // so the Windows build keeps its own.
+        window_set_colour(c_black);
+        window_set_size(_bw, _bh);
+    }
 }
 
 /// @desc Sets all progress back to a brand new game.

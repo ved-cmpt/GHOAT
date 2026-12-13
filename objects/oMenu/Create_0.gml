@@ -14,9 +14,14 @@ if (!instance_exists(oPauseMenu)) {
 
 // When launched from the GameMaker IDE on macOS, the runner window can
 // start minimised or off-screen, making it look like the game never
-// opened. Restore and center it once the title screen starts.
-window_restore();
-window_center();
+// opened. Restore and center it once the title screen starts. Desktop
+// only: the HTML5 runner has no window_restore() (calling it throws a
+// ReferenceError that stops the room from starting), and in a browser
+// the page, not the game, decides where the canvas sits.
+if (!platform_is_browser()) {
+    window_restore();
+    window_center();
+}
 window_set_caption("GHOAT: Greatest Heist of All Time");
 
 game_state_init();
@@ -104,9 +109,13 @@ title_items = [
     { label: "START GAME",  action: "start" },
     { label: "STORY",       action: "story" },
     { label: "HOW TO PLAY", action: "howto" },
-    { label: "SETTINGS",    action: "settings" },
-    { label: "QUIT",        action: "quit" }
+    { label: "SETTINGS",    action: "settings" }
 ];
+// A browser tab can't be quit from inside the game (game_end() would just
+// leave a blank page), so the HTML5 build has no QUIT.
+if (!platform_is_browser()) {
+    array_push(title_items, { label: "QUIT", action: "quit" });
+}
 
 /// @desc START GAME offers Continue only when there is a game to continue.
 build_start_items = function() {
@@ -121,7 +130,11 @@ build_start_items = function() {
 };
 build_start_items();
 
-settings_rows = ["volume", "music", "sfx", "fullscreen", "fps", "tips", "back"];
+// The HTML5 runner ignores window_set_fullscreen(), so a FULLSCREEN row
+// would do nothing in a browser.
+settings_rows = platform_is_browser()
+    ? ["volume", "music", "sfx", "fps", "tips", "back"]
+    : ["volume", "music", "sfx", "fullscreen", "fps", "tips", "back"];
 confirm_items = ["NO, GO BACK", "YES, START OVER"];
 
 sel          = 0;

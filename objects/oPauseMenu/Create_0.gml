@@ -36,7 +36,10 @@ row_count = 0;
 build_rows = function() {
     rows = ["resume"];
     if (instance_exists(oHeist)) array_push(rows, "restart");
-    array_push(rows, "volume", "music", "sfx", "fullscreen", "fps", "tips", "mainmenu");
+    array_push(rows, "volume", "music", "sfx");
+    // The HTML5 runner ignores window_set_fullscreen(), so browsers get no FULLSCREEN row.
+    if (!platform_is_browser()) array_push(rows, "fullscreen");
+    array_push(rows, "fps", "tips", "mainmenu");
     row_count = array_length(rows);
 };
 build_rows();
@@ -123,7 +126,9 @@ set_volume = function(_v) {
 
 apply_settings = function() {
     audio_master_gain(global.settings.master_volume);
-    window_set_fullscreen(global.settings.fullscreen);
+    // Desktop only. Browsers only allow fullscreen from a click or key press,
+    // never at page load, and the HTML5 runner ignores this call anyway.
+    if (!platform_is_browser()) window_set_fullscreen(global.settings.fullscreen);
 };
 
 load_settings = function() {
