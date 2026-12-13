@@ -27,6 +27,10 @@ function game_state_init() {
     // Contextual tips can be switched off. A setting, so New Game keeps it.
     global.tips_enabled = true;
 
+    // In a browser the GUI layer follows the canvas, which can be any size.
+    // Every screen is laid out for 1366 x 768 (the room views), so pin it.
+    if (platform_is_browser()) display_set_gui_size(1366, 768);
+
     // Pixel fonts and the Night Ledger palette (scrUI).
     ui_init();
 
@@ -44,6 +48,14 @@ function game_state_init() {
 
     game_state_defaults();
     load_game();
+}
+
+/// @desc True when the game runs in a web browser (the HTML5 target).
+///       Window management, fullscreen and quitting work differently
+///       there: the HTML5 runner has no window_restore(), ignores
+///       window_set_fullscreen(), and game_end() leaves a blank page.
+function platform_is_browser() {
+    return (os_browser != browser_not_a_browser);
 }
 
 /// @desc Sets all progress back to a brand new game.
