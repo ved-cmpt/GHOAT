@@ -30,6 +30,7 @@ function game_state_init() {
     // In a browser the GUI layer follows the canvas, which can be any size.
     // Every screen is laid out for 1366 x 768 (the room views), so pin it.
     if (platform_is_browser()) display_set_gui_size(1366, 768);
+    browser_fit_canvas();
 
     // Pixel fonts and the Night Ledger palette (scrUI).
     ui_init();
@@ -56,6 +57,26 @@ function game_state_init() {
 ///       window_set_fullscreen(), and game_end() leaves a blank page.
 function platform_is_browser() {
     return (os_browser != browser_not_a_browser);
+}
+
+/// @desc Browser only: sizes the game canvas to the largest 1366 x 768
+///       rectangle that fits the window, keeping the aspect ratio. The
+///       page template (datafiles/index.html) centres it on black.
+///       Resizing the canvas itself, rather than stretching it with CSS,
+///       keeps mouse positions correct. Called every frame by oInput; it
+///       only does anything when the window size changes.
+function browser_fit_canvas() {
+    if (!platform_is_browser()) return;
+    var _bw = browser_width;
+    var _bh = browser_height;
+    if (_bw <= 0 || _bh <= 0) return;
+
+    var _scale = min(_bw / 1366, _bh / 768);
+    var _w = max(1, floor(1366 * _scale));
+    var _h = max(1, floor(768 * _scale));
+    if (_w != window_get_width() || _h != window_get_height()) {
+        window_set_size(_w, _h);
+    }
 }
 
 /// @desc Sets all progress back to a brand new game.
