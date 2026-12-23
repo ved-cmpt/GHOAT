@@ -28,16 +28,11 @@ Sneak in, grab the cash, slip past or flatten the wolf guards, crack the vault a
 
 | Title screen | Farm at dusk | Barn and shop |
 |---|---|---|
-| *Screenshot coming soon* | *Screenshot coming soon* | *Screenshot coming soon* |
+| ![Title screen: the masked goat on a rooftop at night, with a bank tower and the main menu](docs/screenshots/title.png) | ![The farm at dusk, with the goat beside Mama Goat outside the farmhouse](docs/screenshots/farm.png) | ![Inside the barn: the Elder at the upgrade shop and the Scout by the job board](docs/screenshots/barn.png) |
 
 | Dialogue | Bank heist | Results |
 |---|---|---|
-| *Screenshot coming soon* | *Screenshot coming soon* | *Screenshot coming soon* |
-
-<!--
-Replace the placeholders above with real in-game captures saved in docs/screenshots/, e.g.
-| ![Title screen](docs/screenshots/title.png) | ![Farm](docs/screenshots/farm.png) | ![Barn](docs/screenshots/barn.png) |
--->
+| ![A conversation with the Elder, with a character portrait and dialogue box](docs/screenshots/dialogue.png) | ![The goat running down the bank stairs with $300 of loot while a wolf guard is left behind](docs/screenshots/bank-heist.png) | ![The results screen after a failed job, with a Daily Bleat headline](docs/screenshots/results.png) |
 
 ---
 
